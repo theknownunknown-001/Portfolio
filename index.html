@@ -7,128 +7,142 @@
 <meta name="description" content="UAV, propulsion, flight-controls and embedded-systems project log — Madhuram Neeraj Sharma, B.Tech Defence & Aerospace Technology.">
 <style>
   :root{
-    --bg:#f7f6f3; --bg-alt:#ffffff; --ink:#1c1c1c; --ink-soft:#4a4a4a;
-    --line:#dedad3; --accent:#6e1423; --accent-soft:#8c3a47;
-    --chip-bg:#efece6; --chip-ink:#3a3a3a;
-    --badge-progress-bg:#fbe9c9; --badge-progress-ink:#6b4a0e;
-    --badge-done-bg:#e3eee2; --badge-done-ink:#2f5c2b;
-    --shadow:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.08);
-    --radius:10px;
-    --maxw:960px;
+    --bg:#f6f5f2; --panel:#ffffff; --ink:#181818; --ink-soft:#54504a;
+    --line:#e2ded6; --accent:#6e1423; --tag-bg:#efece4; --tag-ink:#3a362f;
+    --maxw:980px; --radius:10px;
     color-scheme:light;
   }
   [data-theme="dark"]{
-    --bg:#15151a; --bg-alt:#1d1d23; --ink:#eceae6; --ink-soft:#b7b4ae;
-    --line:#2d2d34; --accent:#d98a9a; --accent-soft:#e7b4bf;
-    --chip-bg:#26262d; --chip-ink:#cfcdc8;
-    --badge-progress-bg:#3a2f16; --badge-progress-ink:#f0c26a;
-    --badge-done-bg:#1d2f1c; --badge-done-ink:#8fd089;
-    --shadow:0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.3);
+    --bg:#111113; --panel:#18181b; --ink:#ece9e4; --ink-soft:#a8a39a;
+    --line:#2a2a2e; --accent:#e2929f; --tag-bg:#222225; --tag-ink:#cfccc5;
     color-scheme:dark;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55; transition:background .2s,color .2s;
-  }
-  a{color:var(--accent);}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px;}
+  img{max-width:100%; display:block;}
 
-  /* Header / nav */
-  header{
-    position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line);
-    backdrop-filter:saturate(180%) blur(6px);
-  }
-  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:60px; gap:12px;}
-  .brand{font-weight:700; font-size:15px; letter-spacing:.02em; white-space:nowrap;}
-  .navlinks{display:flex; gap:4px; flex-wrap:wrap;}
-  .navlinks a{
-    color:var(--ink-soft); text-decoration:none; font-size:13.5px; padding:7px 10px; border-radius:7px;
-  }
-  .navlinks a:hover{color:var(--ink); background:var(--chip-bg);}
-  .theme-btn{
-    border:1px solid var(--line); background:var(--bg-alt); color:var(--ink); border-radius:999px;
-    width:34px; height:34px; cursor:pointer; font-size:15px; flex:none;
-  }
-  .theme-btn:hover{border-color:var(--accent);}
+  header{position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:58px;}
+  .brand{font-weight:700; font-size:14.5px; text-decoration:none; letter-spacing:.01em;}
+  .navlinks{display:flex; gap:4px;}
+  .navlinks a{text-decoration:none; color:var(--ink-soft); font-size:13.5px; padding:7px 11px; border-radius:7px;}
+  .navlinks a:hover{color:var(--ink); background:var(--tag-bg);}
+  .theme-btn{border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; width:32px; height:32px; cursor:pointer; font-size:14px;}
 
-  /* Hero */
-  .hero{padding:52px 0 34px; border-bottom:1px solid var(--line);}
-  .eyebrow{color:var(--accent); font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;}
-  h1{font-size:clamp(26px,4vw,36px); margin:10px 0 8px; line-height:1.2;}
-  .tagline{color:var(--ink-soft); font-size:15.5px; max-width:640px; margin:0 0 18px;}
-  .hero-meta{display:flex; flex-wrap:wrap; gap:10px 18px; font-size:13.5px; color:var(--ink-soft);}
-  .hero-meta a{color:var(--ink-soft); text-decoration:none; border-bottom:1px dotted var(--line);}
-  .hero-meta a:hover{color:var(--accent); border-color:var(--accent);}
+  /* HERO — always dark, regardless of theme toggle */
+  .hero{background:#111113; color:#ece9e4; padding:64px 0 54px;}
+  .hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;}
+  .hero-eyebrow{color:#e2929f; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px;}
+  .hero h1{font-size:clamp(30px,5vw,44px); margin:0 0 12px; line-height:1.1;}
+  .hero p{color:#b8b4ad; font-size:15.5px; max-width:460px; margin:0 0 22px;}
+  .hero-btns{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:10px 18px; border-radius:7px; font-size:13.5px; font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer;}
+  .btn-primary{background:#e2929f; color:#1a1013;}
+  .btn-ghost{border-color:#3a3a3e; color:#ece9e4;}
+  .btn-ghost:hover{background:#1f1f23;}
+  .hero-fig{border-radius:10px; overflow:hidden; border:1px solid #2a2a2e;}
+  .hero-fig img{width:100%; display:block;}
+  .hero-cap{font-size:11.5px; color:#8a8680; margin-top:8px;}
 
-  section{padding:40px 0; border-bottom:1px solid var(--line);}
-  section:last-of-type{border-bottom:none;}
-  h2{font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 18px;}
+  /* INDEX (table of contents) */
+  .index-section{padding:36px 0; border-bottom:1px solid var(--line);}
+  .index-list{list-style:none; margin:0; padding:0; counter-reset:idx;}
+  .index-list li{counter-increment:idx; border-top:1px solid var(--line);}
+  .index-list li:last-child{border-bottom:1px solid var(--line);}
+  .index-list a{display:flex; align-items:baseline; gap:16px; text-decoration:none; padding:14px 2px; color:var(--ink);}
+  .index-list a::before{content: counter(idx, decimal-leading-zero); color:var(--ink-soft); font-size:12.5px; font-variant-numeric:tabular-nums; width:26px; flex:none;}
+  .index-cat{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; width:150px; flex:none;}
+  .index-title{font-size:14.5px; flex:1;}
+  .index-list a:hover .index-title{text-decoration:underline;}
+  .index-arrow{color:var(--ink-soft); font-size:14px;}
 
-  /* About */
-  #about p{max-width:660px; color:var(--ink-soft); font-size:14.5px;}
+  section{padding:46px 0;}
+  .section-head{margin-bottom:6px;}
+  h2.kicker{font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 20px;}
 
-  /* Filters */
-  .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
-  .filter-btn{
-    border:1px solid var(--line); background:var(--bg-alt); color:var(--ink-soft);
-    padding:7px 13px; border-radius:999px; font-size:12.5px; cursor:pointer; font-family:inherit;
-  }
-  .filter-btn:hover{color:var(--ink);}
-  .filter-btn.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+  /* CASE STUDIES */
+  .case{padding:40px 0; border-top:1px solid var(--line);}
+  .case:first-of-type{border-top:none; padding-top:0;}
+  .case-meta{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:6px;}
+  .case-eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
+  .case-date{font-size:12.5px; color:var(--ink-soft);}
+  .case h3{font-size:21px; margin:2px 0 10px; line-height:1.3;}
+  .case p.lede{color:var(--ink-soft); font-size:14.5px; max-width:680px; margin:0 0 14px;}
+  .case ul{margin:0 0 14px; padding-left:18px; font-size:13.8px; color:var(--ink-soft); max-width:680px;}
+  .case ul li{margin-bottom:5px;}
+  .tools-line{font-size:12.5px; color:var(--ink-soft); margin-bottom:18px;}
+  .tools-line b{color:var(--ink); font-weight:600;}
 
-  /* Project grid */
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;}
-  .card{
-    background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px 18px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
-  }
-  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
-  .card h3{font-size:15.5px; margin:0; line-height:1.35;}
-  .badge{font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; letter-spacing:.02em;}
-  .badge.progress{background:var(--badge-progress-bg); color:var(--badge-progress-ink);}
-  .badge.done{background:var(--badge-done-bg); color:var(--badge-done-ink);}
-  .card .period{font-size:12px; color:var(--ink-soft);}
-  .card ul{margin:0; padding-left:16px; font-size:13.3px; color:var(--ink-soft);}
-  .card ul li{margin-bottom:4px;}
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px;}
-  .tag{background:var(--chip-bg); color:var(--chip-ink); font-size:11px; padding:3px 8px; border-radius:6px;}
+  /* key figure callouts */
+  .figures{display:flex; flex-wrap:wrap; gap:26px; margin:18px 0 22px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .figure .num{font-size:26px; font-weight:700; color:var(--ink);}
+  .figure .lbl{font-size:11.5px; color:var(--ink-soft); max-width:140px;}
 
-  /* Experience */
-  .xp-item{display:grid; grid-template-columns:1fr; gap:4px; padding:14px 0; border-top:1px solid var(--line);}
-  .xp-item:first-child{border-top:none; padding-top:0;}
-  .xp-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;}
-  .xp-head strong{font-size:14.5px;}
-  .xp-head span{font-size:12.5px; color:var(--ink-soft);}
-  .xp-item ul{margin:6px 0 0; padding-left:16px; font-size:13.3px; color:var(--ink-soft);}
-  .xp-item ul li{margin-bottom:4px;}
+  /* image gallery with prev/next */
+  .gallery{position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel); margin-bottom:16px;}
+  .gallery .slides{position:relative; aspect-ratio:16/10; background:#000;}
+  .gallery .slides img, .gallery .slides video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;}
+  .gallery .slides img.active, .gallery .slides video.active{display:block;}
+  .gallery video.active{object-fit:contain; background:#000;}
+  .gallery-cap{font-size:12px; color:var(--ink-soft); padding:9px 12px; border-top:1px solid var(--line);}
+  .gal-btn{position:absolute; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:999px; border:none; background:rgba(0,0,0,.45); color:#fff; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .gal-btn:hover{background:rgba(0,0,0,.65);}
+  .gal-prev{left:10px;} .gal-next{right:10px;}
+  .gal-dots{position:absolute; bottom:8px; left:0; right:0; display:flex; justify-content:center; gap:5px;}
+  .gal-dots span{width:6px; height:6px; border-radius:999px; background:rgba(255,255,255,.5);}
+  .gal-dots span.active{background:#fff;}
 
-  /* Skills */
-  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;}
-  .skill-group h4{font-size:12.5px; margin:0 0 8px; color:var(--ink); text-transform:uppercase; letter-spacing:.06em;}
-  .skill-group .tags{padding-top:0;}
+  /* mini chart / bar compare */
+  .chart-box{border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; margin-bottom:18px; background:var(--panel);}
+  .chart-title{font-size:12px; color:var(--ink-soft); margin-bottom:10px;}
+  .bars{display:flex; align-items:flex-end; gap:22px; height:150px;}
+  .bar-item{display:flex; flex-direction:column; align-items:center; flex:1; height:100%;}
+  .bar-item .bar-val{font-size:11.5px; font-weight:700; margin-bottom:6px;}
+  .bar-item .bar-track{flex:1; width:100%; display:flex; align-items:flex-end; justify-content:center;}
+  .bar-item .bar{width:100%; max-width:46px; background:var(--accent); border-radius:4px 4px 0 0; min-height:3px;}
+  .bar-item .bar-label{font-size:11px; color:var(--ink-soft); text-align:center; margin-top:8px;}
+  svg.linechart{width:100%; height:120px; display:block;}
+  svg.linechart .ax{stroke:var(--line); stroke-width:1;}
+  svg.linechart .ln{fill:none; stroke:var(--accent); stroke-width:2;}
 
-  /* Certifications */
-  .cert-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
-  .cert-list li{
-    font-size:13.5px; color:var(--ink-soft); padding:10px 14px; background:var(--bg-alt);
-    border:1px solid var(--line); border-radius:8px;
-  }
+  /* system diagram */
+  .diagram{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:22px 16px; margin-bottom:18px;}
+  .diagram svg{width:100%; height:auto; display:block;}
+  .diagram text{font-family:inherit;}
+
+  /* smaller projects */
+  .mini-list{display:flex; flex-direction:column; gap:14px;}
+  .mini-item{display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-top:1px solid var(--line);}
+  .mini-item:first-child{border-top:none;}
+  .mini-thumb{width:84px; height:64px; border-radius:7px; overflow:hidden; border:1px solid var(--line); flex:none;}
+  .mini-thumb img{width:100%; height:100%; object-fit:cover;}
+  .mini-body h4{margin:0 0 3px; font-size:14.5px;}
+  .mini-body .mini-date{font-size:11.5px; color:var(--ink-soft);}
+  .mini-body p{margin:5px 0 0; font-size:13.3px; color:var(--ink-soft);}
+
+  /* skills */
+  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;}
+  .skill-group h4{font-size:12px; text-transform:uppercase; letter-spacing:.07em; margin:0 0 9px; color:var(--ink);}
+  .tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .tag{background:var(--tag-bg); color:var(--tag-ink); font-size:11px; padding:3px 9px; border-radius:6px;}
+
+  .cert-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px;}
+  .cert-list li{font-size:13.5px; color:var(--ink-soft); padding:11px 14px; border:1px solid var(--line); border-radius:8px; background:var(--panel);}
   .cert-list li b{color:var(--ink);}
 
-  /* Contact */
-  .contact-box{display:flex; flex-wrap:wrap; gap:14px 26px; align-items:center;}
-  .contact-box a{text-decoration:none; font-size:14px; border-bottom:1px solid var(--line); padding-bottom:1px;}
-  .contact-box a:hover{border-color:var(--accent);}
+  .contact-box{display:flex; flex-wrap:wrap; gap:20px 30px; align-items:center; font-size:14.5px;}
+  .contact-box a{text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px;}
+  .contact-box a:hover{border-color:var(--accent); color:var(--accent);}
 
-  footer{padding:22px 0 40px; text-align:center; font-size:12px; color:var(--ink-soft);}
+  footer{padding:24px 0 48px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft);}
 
-  @media (max-width:560px){
+  @media (max-width:720px){
+    .hero .wrap{grid-template-columns:1fr;}
     .navlinks{display:none;}
-    .hero{padding:36px 0 26px;}
-    section{padding:30px 0;}
+    .index-cat{width:110px;}
   }
 </style>
 </head>
@@ -136,203 +150,292 @@
 
 <header>
   <nav class="wrap">
-    <div class="brand">M. Sharma</div>
+    <a class="brand" href="#top">M. Sharma</a>
     <div class="navlinks">
-      <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#certifications">Certs</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">◐</button>
   </nav>
 </header>
 
+<a id="top"></a>
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Defence &amp; Aerospace Technology — B.Tech, 2nd Year</div>
-    <h1>Madhuram Neeraj Sharma</h1>
-    <p class="tagline">I build and fly things: BLDC motors, flight controllers, RC links, and small
-      robotics rigs. Most of what's below started as a weekend build that turned into a semester-long project.</p>
-    <div class="hero-meta">
-      <span>Pune, India</span>
-      <a href="mailto:madhuram9325406112@gmail.com">madhuram9325406112@gmail.com</a>
-      <a href="https://linkedin.com/in/madhuram-sharma-913699392/" target="_blank" rel="noopener">LinkedIn</a>
+    <div>
+      <div class="hero-eyebrow">Defence &amp; Aerospace Technology · B.Tech, 2nd Year</div>
+      <h1>Madhuram Neeraj Sharma</h1>
+      <p>I build and fly things — BLDC motors, flight controllers, RC links, and small robotics
+        rigs. Most of what's below started as a weekend build that turned into a semester-long project.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#work">View the work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-fig">
+        <img src="assets/droneTO_tf1_hex.jpg" alt="droneTO-generated heavy-lift hex frame, concept render">
+      </div>
+      <div class="hero-cap">droneTO-generated TF-1 hex frame — concept render, self-written GPU topology-optimization tool</div>
     </div>
   </div>
 </section>
 
-<section id="about">
+<section class="index-section">
   <div class="wrap">
-    <h2>About</h2>
-    <p>Second-year B.Tech student in Defence and Aerospace Technology at Symbiosis Skills and Professional
-      University (SSPU), Pune. I work mostly on UAV propulsion, flight controls, and embedded RF — designing
-      hardware in Fusion 360/KiCad, writing firmware in C/C++, and testing everything on the bench before it
-      ever flies. Coursework: Python, Control Systems, Robotics, Sensors &amp; Instrumentation, Embedded C,
-      Mechanical Design.</p>
+    <ul class="index-list">
+      <li><a href="#p-bldc"><span class="index-cat">Propulsion</span><span class="index-title">Custom 18N20P BLDC motor &amp; cicada-inspired propeller</span><span class="index-arrow">→</span></a></li>
+      <li><a href="#p-droneto"><span class="index-cat">Structures</span><span class="index-title">droneTO — a GPU topology-optimization tool, written from scratch</span><span class="index-arrow">→</span></a></li>
+      <li><a href="#p-fc"><span class="index-cat">Embedded &amp; Controls</span><span class="index-title">500Hz flight controller, RC link &amp; ground control station</span><span class="index-arrow">→</span></a></li>
+      <li><a href="#p-ghost"><span class="index-cat">RF &amp; Security</span><span class="index-title">GHOST SIGNAL — a Bluetooth decoy that photographs who's probing it</span><span class="index-arrow">→</span></a></li>
+      <li><a href="#p-rover"><span class="index-cat">Robotics</span><span class="index-title">STR-01 Scout-Bot &amp; 2D SLAM mapping</span><span class="index-arrow">→</span></a></li>
+      <li><a href="#p-cv"><span class="index-cat">Computer Vision</span><span class="index-title">Fine-tuning YOLOv11n for aerial pedestrian detection</span><span class="index-arrow">→</span></a></li>
+    </ul>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap">
-    <h2>Work</h2>
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="prop">UAV &amp; Propulsion</button>
-      <button class="filter-btn" data-filter="fc">Flight Controls &amp; RF</button>
-      <button class="filter-btn" data-filter="cv">Robotics &amp; CV</button>
-      <button class="filter-btn" data-filter="cad">Airframes &amp; CAD</button>
-    </div>
+    <h2 class="kicker">Work</h2>
 
-    <div class="grid" id="projectGrid">
+    <!-- 1. BLDC -->
+    <article class="case" id="p-bldc">
+      <div class="case-meta"><span class="case-eyebrow">Propulsion</span><span class="case-date">2026 — ongoing</span></div>
+      <h3>Custom 18N20P outrunner BLDC motor &amp; cicada-inspired propeller</h3>
+      <p class="lede">Sizing my own outrunner motor for a 12"–16" heavy-lift prop instead of buying one off
+        the shelf, and shaping a propeller after a cicada wing to see if the profile actually helps.</p>
+      <div class="gallery" data-gallery>
+        <div class="slides">
+          <img class="active" src="assets/bldc_v1_v4.jpg" alt="Printed motor part revisions V1 through V4 — hubs, stators, bearing carriers">
+          <img src="assets/bldc_cad.jpg" alt="Fusion 360 CAD model of the motor hub and bearing carrier">
+        </div>
+        <button class="gal-btn gal-prev">‹</button>
+        <button class="gal-btn gal-next">›</button>
+        <div class="gal-dots"><span class="active"></span><span></span></div>
+        <div class="gallery-cap">Four printed hub/stator/bearing-carrier revisions (V1–V4), and the current CAD pass.</div>
+      </div>
+      <ul>
+        <li>Designing an 18-slot/20-pole outrunner BLDC motor (5208-size, ~400KV) in Fusion 360</li>
+        <li>Sizing it for 3S–4S heavy-lift props (12"–16"); shaft and bearing carrier still in CAD</li>
+        <li>Modeling a cicada-wing-style 10×4.5 prop in Python/Fusion 360 before running ANSYS CFD</li>
+        <li>Printed four hub/stator/bearing-carrier revisions (V1–V4) chasing fit and balance</li>
+      </ul>
+      <div class="tools-line"><b>Tools:</b> Fusion 360, Python, ANSYS CFD, FDM printing</div>
+    </article>
 
-      <article class="card" data-cat="prop">
-        <div class="card-top">
-          <h3>Custom 18N20P Outrunner BLDC Motor &amp; Cicada-Inspired Propeller</h3>
-          <span class="badge progress">In Progress</span>
+    <!-- 2. droneTO -->
+    <article class="case" id="p-droneto">
+      <div class="case-meta"><span class="case-eyebrow">Structures</span><span class="case-date">2026</span></div>
+      <h3>droneTO — a GPU topology-optimization tool, written from scratch</h3>
+      <p class="lede">Fusion 360 Generative Design gave thin, disconnected results for our hex frame, and
+        Altair Inspire's solver had no licence on our machine — so I wrote a topology-optimization
+        solver of my own, from a load case to a printable STL.</p>
+      <div class="gallery" data-gallery>
+        <div class="slides">
+          <img class="active" src="assets/droneTO_f450.jpg" alt="droneTO-generated organic F450 quadcopter frame">
+          <img src="assets/droneTO_tf1_hex.jpg" alt="droneTO-generated TF-1 heavy-lift hex frame, rendered with props">
         </div>
-        <div class="period">2026 — Ongoing</div>
-        <ul>
-          <li>Designing an 18-slot/20-pole outrunner BLDC motor (5208-size, ~400KV) in Fusion 360</li>
-          <li>Sizing it for 3S–4S heavy-lift props (12"–16"); shaft and bearing carrier still in CAD</li>
-          <li>Modeling a cicada-wing-style 10×4.5 prop in Python/Fusion 360 before running ANSYS CFD</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Fusion 360</span><span class="tag">BLDC Design</span>
-          <span class="tag">Python</span><span class="tag">ANSYS CFD</span>
+        <button class="gal-btn gal-prev">‹</button>
+        <button class="gal-btn gal-next">›</button>
+        <div class="gal-dots"><span class="active"></span><span></span></div>
+        <div class="gallery-cap">Both frames export as single watertight solids, printed on a Bambu Lab P1S.</div>
+      </div>
+      <div class="figures">
+        <div class="figure"><div class="num">2.6M</div><div class="lbl">design voxels, TF-1 hex frame (3mm grid)</div></div>
+        <div class="figure"><div class="num">32</div><div class="lbl">multigrid iterations to converge, vs. 2,557 for plain CG</div></div>
+        <div class="figure"><div class="num">3e-15</div><div class="lbl">max difference, matrix-free solver vs. assembled reference</div></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Solver iterations to converge on the real F450 frame, by method</div>
+        <div class="bars">
+          <div class="bar-item"><div class="bar-val">136 s</div><div class="bar-track"><div class="bar" style="height:100%"></div></div><div class="bar-label">Jacobi-CG<br>(v0.1)</div></div>
+          <div class="bar-item"><div class="bar-val">24 s</div><div class="bar-track"><div class="bar" style="height:18%"></div></div><div class="bar-label">Multigrid,<br>4 levels (v0.2)</div></div>
+          <div class="bar-item"><div class="bar-val">19 s</div><div class="bar-track"><div class="bar" style="height:14%"></div></div><div class="bar-label">Multigrid + direct<br>coarse solve (v0.2.1)</div></div>
         </div>
-      </article>
+      </div>
+      <ul>
+        <li>Wrote a SIMP topology-optimization solver in Python: TOML case file → voxel grid → density field → STL</li>
+        <li>Built a matrix-free GPU FEM solver (RTX 3050) — elements processed straight from the voxel grid, never assembled as a matrix</li>
+        <li>Added a multigrid preconditioner (exact coarse levels, direct solve at the coarsest) to cut iteration count</li>
+        <li>Generated a watertight F450 quad frame (2mm grid, 26 min) and a TF-1 hex frame (3mm grid, 3h37)</li>
+        <li>Checked every building block against an exact reference before trusting a result — matrix-free vs. assembled, GPU float32 vs. CPU float64</li>
+      </ul>
+      <div class="tools-line"><b>Tools:</b> Python, CUDA/GPU FEM, SIMP topology optimization, Bambu Lab P1S</div>
+    </article>
 
-      <article class="card" data-cat="cad">
-        <div class="card-top">
-          <h3>Topology-Optimized Quadcopter Frame (Quad_420_VariantA)</h3>
-          <span class="badge done">Completed</span>
-        </div>
-        <div class="period">2026</div>
-        <ul>
-          <li>Designed a 420–450mm frame in Fusion 360/Altair Inspire around motor, battery, FC mounts</li>
-          <li>3D-printed it in PETG and test-flew it</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Fusion 360</span><span class="tag">Altair Inspire</span>
-          <span class="tag">PETG</span><span class="tag">Generative Design</span>
-        </div>
-      </article>
+    <!-- 3. FC + RC link + GCS -->
+    <article class="case" id="p-fc">
+      <div class="case-meta"><span class="case-eyebrow">Embedded &amp; Controls</span><span class="case-date">2026 — present</span></div>
+      <h3>500Hz flight controller, RC link &amp; ground control station</h3>
+      <p class="lede">The flight controller is done and flying in simulation; the radio link, its desktop
+        configurator, and a ground station to go with it are all still on the bench.</p>
+      <div class="figures">
+        <div class="figure"><div class="num">500 Hz</div><div class="lbl">PID control loop rate</div></div>
+        <div class="figure"><div class="num">9-axis</div><div class="lbl">sensor fusion — IMU, baro, ToF, GPS</div></div>
+      </div>
+      <div class="diagram">
+        <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg">
+          <style>.blk{fill:none;stroke:var(--line);stroke-width:1.4;} .lbl{font-size:12px;fill:var(--ink);} .sub{font-size:9.5px;fill:var(--ink-soft);} .wire{stroke:var(--accent);stroke-width:1.4;fill:none;} .st{font-size:9px;fill:var(--ink-soft);}</style>
+          <rect class="blk" x="10" y="55" width="150" height="60" rx="8"/>
+          <text class="lbl" x="85" y="80" text-anchor="middle">RC Transmitter</text>
+          <text class="sub" x="85" y="96" text-anchor="middle">STM32F411 + nRF24L01+</text>
+          <text class="st" x="85" y="130" text-anchor="middle">in progress</text>
 
-      <article class="card" data-cat="fc">
-        <div class="card-top">
-          <h3>GHOST SIGNAL — 2.4GHz RF Direction-Finder</h3>
-          <span class="badge done">Completed</span>
-        </div>
-        <div class="period">2026</div>
-        <ul>
-          <li>Built an ESP32/ESP32-CAM rig to pick up probing 2.4GHz/BLE signals</li>
-          <li>Wrote code to sweep RSSI by direction (argmax) and auto-snap a photo to confirm</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">ESP32-CAM</span><span class="tag">RSSI</span><span class="tag">RF</span>
-        </div>
-      </article>
+          <rect class="blk" x="210" y="55" width="150" height="60" rx="8"/>
+          <text class="lbl" x="285" y="80" text-anchor="middle">RC Receiver</text>
+          <text class="sub" x="285" y="96" text-anchor="middle">ESP32-S3 + SH1106 OLED</text>
+          <text class="st" x="285" y="130" text-anchor="middle">in progress</text>
 
-      <article class="card" data-cat="fc">
-        <div class="card-top">
-          <h3>Custom 500Hz ESP32 Flight Controller &amp; RC Link</h3>
-          <span class="badge progress">In Progress</span>
-        </div>
-        <div class="period">2026 — Present</div>
-        <ul>
-          <li>Co-built a 500Hz PID flight controller, fusing MPU9250 IMU, BMP280 baro, VL53L0X ToF, NEO-M8N/M10 GPS</li>
-          <li>Compared Cascaded PID vs. qLPV-MPC control in MATLAB/Simulink</li>
-          <li>Still wiring a two-way RC transmitter/receiver link (STM32F411, ESP32-S3, nRF24L01+, SH1106 OLED)</li>
-          <li>Still writing MicroCompanion, a C++/SDL2 desktop app to set up the RC link</li>
-          <li>Still building a ground control station (XIAO ESP32-S3, SH1106 OLED, ESP-NOW telemetry)</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">STM32F411</span><span class="tag">ESP32-S3</span><span class="tag">nRF24L01+</span>
-          <span class="tag">C++/SDL2</span><span class="tag">ESP-NOW</span><span class="tag">MATLAB/Simulink</span>
-        </div>
-      </article>
+          <rect class="blk" x="410" y="55" width="150" height="60" rx="8"/>
+          <text class="lbl" x="485" y="76" text-anchor="middle">Flight Controller</text>
+          <text class="sub" x="485" y="92" text-anchor="middle">500Hz PID / qLPV-MPC</text>
+          <text class="sub" x="485" y="104" text-anchor="middle">MPU9250 · BMP280 · VL53L0X · GPS</text>
+          <text class="st" x="485" y="130" text-anchor="middle" fill="#2f7a2b">built, bench-tested</text>
 
-      <article class="card" data-cat="cv">
-        <div class="card-top">
-          <h3>2D SLAM &amp; Micro-Rover Platforms (STR-01 &amp; ArduRover)</h3>
-          <span class="badge done">Completed</span>
-        </div>
-        <div class="period">2026</div>
-        <ul>
-          <li>Set up 2D SLAM mapping (ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1) on an Intel UP2</li>
-          <li>Built STR-01 Scout-Bot: dual ESP32/ESP32-CAM, HC-SR04 braking, TB6612FNG/L298N drivers, live video</li>
-          <li>Field-tested a Pixhawk 2.4.8 ArduRover rig and UAV power wiring</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">ROS 2</span><span class="tag">RPLIDAR C1</span><span class="tag">Pixhawk</span>
-        </div>
-      </article>
+          <rect class="blk" x="610" y="55" width="140" height="60" rx="8"/>
+          <text class="lbl" x="680" y="80" text-anchor="middle">Ground Station</text>
+          <text class="sub" x="680" y="96" text-anchor="middle">XIAO ESP32-S3, ESP-NOW</text>
+          <text class="st" x="680" y="130" text-anchor="middle">in progress</text>
 
-      <article class="card" data-cat="cv">
-        <div class="card-top">
-          <h3>Line-Follower Robot &amp; Ultrasonic Radar</h3>
-          <span class="badge done">Completed</span>
+          <path class="wire" d="M160,85 H210" marker-end="url(#arrow)"/>
+          <path class="wire" d="M360,85 H410" marker-end="url(#arrow)"/>
+          <path class="wire" d="M485,115 V145 H680 V115" marker-end="url(#arrow)"/>
+          <text class="st" x="580" y="160" text-anchor="middle">telemetry</text>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="var(--accent)"/></marker></defs>
+        </svg>
+      </div>
+      <div class="gallery" data-gallery>
+        <div class="slides">
+          <img class="active" src="assets/fc_breadboard.jpg" alt="Breadboard prototype: ESP32, GPS module, OLED, sensors">
+          <img src="assets/rc_link_board1.jpg" alt="Perfboard RC link build: STM32 Blue Pill, SH1106 OLED, nRF24, SD card module">
+          <img src="assets/rc_link_board2.jpg" alt="Second RC link prototype board: ESP32-WROOM, SH1106 OLED, nRF24L01+, SD card module">
         </div>
-        <div class="period">2026</div>
-        <ul>
-          <li>Built and tuned a line-following robot with closed-loop sensor tracking</li>
-          <li>Co-built an Arduino/HC-SR04/SG90 radar that sweeps and plots distance live</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">Arduino</span><span class="tag">HC-SR04</span><span class="tag">SG90</span>
-        </div>
-      </article>
+        <button class="gal-btn gal-prev">‹</button>
+        <button class="gal-btn gal-next">›</button>
+        <div class="gal-dots"><span class="active"></span><span></span><span></span></div>
+        <div class="gallery-cap">Flight-controller breadboard, and two RC-link perfboard builds on the bench.</div>
+      </div>
+      <ul>
+        <li>Co-built a 500Hz PID flight controller, fusing MPU9250 IMU, BMP280 baro, VL53L0X ToF, NEO-M8N/M10 GPS</li>
+        <li>Compared Cascaded PID vs. qLPV-MPC control in MATLAB/Simulink</li>
+        <li>Still wiring a two-way RC transmitter/receiver link (STM32F411, ESP32-S3, nRF24L01+, SH1106 OLED)</li>
+        <li>Still writing MicroCompanion, a C++/SDL2 desktop app to set up the RC link</li>
+        <li>Still building a ground control station (XIAO ESP32-S3, SH1106 OLED, ESP-NOW telemetry)</li>
+      </ul>
+      <div class="tools-line"><b>Tools:</b> STM32F411, ESP32-S3, nRF24L01+, C++/SDL2, MATLAB/Simulink, ESP-NOW</div>
+    </article>
 
-      <article class="card" data-cat="cv">
-        <div class="card-top">
-          <h3>Aerial Pedestrian Detection (Self-Directed Deep Learning Exercise)</h3>
-          <span class="badge done">Completed</span>
+    <!-- 4. GHOST SIGNAL -->
+    <article class="case" id="p-ghost">
+      <div class="case-meta"><span class="case-eyebrow">RF &amp; Security</span><span class="case-date">2026</span></div>
+      <h3>GHOST SIGNAL — a Bluetooth decoy that photographs who's probing it</h3>
+      <p class="lede">A fake military-looking BLE service to draw a scan, an antenna sweep to find the
+        direction it came from, and a camera that turns to confirm it.</p>
+      <div class="figures">
+        <div class="figure"><div class="num">15–20 dB</div><div class="lbl">RSSI climb as the antenna sweep passes the attacker</div></div>
+        <div class="figure"><div class="num">~5 s</div><div class="lbl">from connection to photograph</div></div>
+      </div>
+      <div class="gallery" data-gallery>
+        <div class="slides">
+          <video class="active" controls preload="metadata" poster="assets/ghost_signal_hw.jpg">
+            <source src="assets/ghost_signal_demo.mp4" type="video/mp4">
+          </video>
         </div>
-        <div class="period">2026</div>
-        <ul>
-          <li>Built a custom VisDrone-derived dataset in Roboflow for single-class pedestrian detection</li>
-          <li>Fine-tuned YOLOv11n at 640×640 for 50 epochs, reaching 0.41 mAP@50</li>
-        </ul>
-        <div class="tags">
-          <span class="tag">YOLOv11n</span><span class="tag">Roboflow</span><span class="tag">VisDrone</span>
-        </div>
-      </article>
+        <div class="gallery-cap">Decoy node: ESP32-WROOM-32U, buck converter, 2×18650 pack, and the ESP32-CAM, wired on the bench.</div>
+      </div>
+      <ul>
+        <li>Built an ESP32/ESP32-CAM rig to pick up probing 2.4GHz/BLE signals</li>
+        <li>Wrote code to sweep RSSI by direction (argmax) and auto-snap a photo to confirm</li>
+        <li>Decoy node advertises as a fake "TAC_NODE_04_ADMIN" BLE service to draw a scan</li>
+      </ul>
+      <div class="tools-line"><b>Tools:</b> ESP32-WROOM-32U, ESP32-CAM, BLE/2.4GHz RF</div>
+    </article>
 
-    </div>
+    <!-- 5. STR-01 / SLAM -->
+    <article class="case" id="p-rover">
+      <div class="case-meta"><span class="case-eyebrow">Robotics</span><span class="case-date">2026</span></div>
+      <h3>STR-01 Scout-Bot &amp; 2D SLAM mapping</h3>
+      <p class="lede">A phone-controlled scout robot, a Pixhawk ArduRover ground rig, and a 2D SLAM map
+        running live on an Intel UP2 with a spinning LiDAR.</p>
+      <div class="gallery" data-gallery>
+        <div class="slides">
+          <img class="active" src="assets/scoutbot_app.jpg" alt="STR-01 Scout-Bot controlled from a phone app, final working prototype">
+          <img src="assets/scoutbot_schematic.jpg" alt="STR-01 schematic: ESP32-CAM, TB6612FNG driver, HC-SR04, N20 motors">
+        </div>
+        <button class="gal-btn gal-prev">‹</button>
+        <button class="gal-btn gal-next">›</button>
+        <div class="gal-dots"><span class="active"></span><span></span></div>
+        <div class="gallery-cap">Final working prototype under phone control, and the drive/sensor schematic.</div>
+      </div>
+      <ul>
+        <li>Set up 2D SLAM mapping (ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1) on an Intel UP2</li>
+        <li>Built STR-01 Scout-Bot: dual ESP32/ESP32-CAM, HC-SR04 braking, TB6612FNG/L298N drivers, live video</li>
+        <li>Field-tested a Pixhawk 2.4.8 ArduRover rig and UAV power wiring</li>
+      </ul>
+      <div class="tools-line"><b>Tools:</b> ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1, Pixhawk/ArduRover</div>
+    </article>
+
+    <!-- 6. YOLO -->
+    <article class="case" id="p-cv">
+      <div class="case-meta"><span class="case-eyebrow">Computer Vision</span><span class="case-date">2026</span></div>
+      <h3>Fine-tuning YOLOv11n for aerial pedestrian detection</h3>
+      <p class="lede">A self-directed deep-learning exercise: build a single-class dataset from VisDrone
+        footage and see how far a small model gets on a laptop GPU.</p>
+      <div class="figures">
+        <div class="figure"><div class="num">0.41</div><div class="lbl">mAP@50 after 50 epochs</div></div>
+        <div class="figure"><div class="num">640²</div><div class="lbl">input resolution, YOLOv11n</div></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">mAP@50 over 50 training epochs (RTX 3050)</div>
+        <svg class="linechart" viewBox="0 0 500 110" preserveAspectRatio="none" id="mapChart">
+          <line class="ax" x1="0" y1="109" x2="500" y2="109"/>
+          <polyline class="ln" id="mapLine" points=""/>
+        </svg>
+      </div>
+      <div class="gallery" data-gallery>
+        <div class="slides">
+          <img class="active" src="assets/yolo_preds.jpg" alt="YOLOv11n validation batch: pedestrian detections on aerial VisDrone imagery">
+        </div>
+        <div class="gallery-cap">Validation batch: detected pedestrians ("Pdr") with confidence scores, aerial VisDrone footage.</div>
+      </div>
+      <ul>
+        <li>Built a custom VisDrone-derived dataset in Roboflow for single-class pedestrian detection</li>
+        <li>Fine-tuned YOLOv11n at 640×640 for 50 epochs, reaching 0.41 mAP@50</li>
+        <li>Trained on an RTX 3050; precision and recall were still climbing at epoch 50</li>
+      </ul>
+      <div class="tools-line"><b>Tools:</b> YOLOv11n, Roboflow, VisDrone, RTX 3050</div>
+    </article>
+
   </div>
 </section>
 
-<section id="experience">
+<section id="smaller">
   <div class="wrap">
-    <h2>Experience</h2>
-    <div class="xp-item">
-      <div class="xp-head">
-        <strong>Engineering &amp; R&amp;D Intern — DSA Electro Controls Pvt. Ltd. (DSAECPL)</strong>
-        <span>Jun – Jul 2026</span>
+    <h2 class="kicker">Smaller Projects &amp; Experience</h2>
+    <div class="mini-list">
+      <div class="mini-item">
+        <div class="mini-body">
+          <h4>Line-Follower Robot &amp; Ultrasonic Radar</h4>
+          <div class="mini-date">2026</div>
+          <p>Built and tuned a closed-loop line-following robot, and a separate Arduino/HC-SR04/SG90 radar that sweeps and plots distance live.</p>
+        </div>
       </div>
-      <ul>
-        <li>Built AL6061 hexacopter UAVs: wiring harnesses, sheet-metal parts, flight tests</li>
-        <li>Ran FTA and FMEA checks, built fault risk matrices for QA</li>
-        <li>Wired control panels, ran CNC/laser jobs, tracked QMS paperwork</li>
-      </ul>
-    </div>
-    <div class="xp-item">
-      <div class="xp-head">
-        <strong>B.Tech, Defence and Aerospace Technology — SSPU, Pune</strong>
-        <span>2025 – Present</span>
+      <div class="mini-item">
+        <div class="mini-thumb"><img src="assets/dsa_hexacopter.jpg" alt="AL6061 hexacopter UAV built during the DSAECPL internship"></div>
+        <div class="mini-body">
+          <h4>Engineering &amp; R&amp;D Intern — DSA Electro Controls Pvt. Ltd. (DSAECPL)</h4>
+          <div class="mini-date">Jun – Jul 2026</div>
+          <p>Built AL6061 hexacopter UAVs (wiring, sheet-metal, flight tests), ran FTA/FMEA checks, wired control panels and tracked QMS paperwork.</p>
+        </div>
       </div>
-      <ul>
-        <li>Second year; coursework in Python, Control Systems, Robotics, Sensors &amp; Instrumentation, Embedded C, Mechanical Design</li>
-      </ul>
     </div>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
+    <h2 class="kicker">Skills</h2>
     <div class="skill-grid">
       <div class="skill-group">
         <h4>CAD / CAE / EDA</h4>
@@ -351,6 +454,7 @@
           <span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Matplotlib</span>
           <span class="tag">Plotly</span><span class="tag">FastAPI</span><span class="tag">TensorFlow</span>
           <span class="tag">YOLOv11</span><span class="tag">Roboflow</span>
+          <span class="tag">GPU/CUDA FEM Solvers</span><span class="tag">SIMP Topology Optimization</span>
           <span class="tag">ROS 2 Humble</span><span class="tag">RViz</span><span class="tag">SLAM Toolbox</span><span class="tag">Gazebo</span>
         </div>
       </div>
@@ -370,7 +474,7 @@
 
 <section id="certifications">
   <div class="wrap">
-    <h2>Certifications &amp; Achievements</h2>
+    <h2 class="kicker">Certifications &amp; Achievements</h2>
     <ul class="cert-list">
       <li><b>MATLAB Onramp, Simulink Onramp, Control Design Onramp with Simulink</b> — MathWorks</li>
       <li><b>1st Place, Challenge 5, Agentic AI &amp; n8n Workflows Workshop</b> — GDG on Campus SSPU</li>
@@ -381,19 +485,22 @@
 
 <section id="contact">
   <div class="wrap">
-    <h2>Contact</h2>
+    <h2 class="kicker">Let's Talk</h2>
     <div class="contact-box">
       <a href="mailto:madhuram9325406112@gmail.com">madhuram9325406112@gmail.com</a>
       <a href="https://linkedin.com/in/madhuram-sharma-913699392/" target="_blank" rel="noopener">linkedin.com/in/madhuram-sharma-913699392</a>
-      <span style="color:var(--ink-soft); font-size:13.5px;">Pune, India</span>
+      <span style="color:var(--ink-soft);">Pune, India</span>
     </div>
   </div>
 </section>
 
-<footer>&copy; <span id="year"></span> Madhuram Neeraj Sharma — built with plain HTML/CSS/JS.</footer>
+<footer>
+  <div class="wrap">&copy; <span id="year"></span> Madhuram Neeraj Sharma. Renders come from original CAD and print files; all figures are from bench tests and training logs.</div>
+</footer>
 
 <script>
 (function(){
+  // theme toggle
   var root = document.body;
   var btn = document.getElementById('themeToggle');
   var KEY = 'portfolio-theme';
@@ -403,7 +510,6 @@
   var theme = saved || (prefersDark ? 'dark' : 'light');
   root.setAttribute('data-theme', theme);
   btn.textContent = theme === 'dark' ? '☀' : '◐';
-
   btn.addEventListener('click', function(){
     theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
@@ -411,18 +517,37 @@
     try { localStorage.setItem(KEY, theme); } catch(e) {}
   });
 
-  var filterBtns = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('#projectGrid .card');
-  filterBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      filterBtns.forEach(function(x){ x.classList.remove('active'); });
-      b.classList.add('active');
-      var f = b.getAttribute('data-filter');
-      cards.forEach(function(c){
-        c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none';
-      });
-    });
+  // galleries
+  document.querySelectorAll('[data-gallery]').forEach(function(gal){
+    var slides = gal.querySelectorAll('.slides > img, .slides > video');
+    var dots = gal.querySelectorAll('.gal-dots span');
+    if (slides.length <= 1) {
+      var prev = gal.querySelector('.gal-prev'), next = gal.querySelector('.gal-next'), dw = gal.querySelector('.gal-dots');
+      if (prev) prev.style.display='none';
+      if (next) next.style.display='none';
+      if (dw) dw.style.display='none';
+      return;
+    }
+    var idx = 0;
+    function show(i){
+      slides.forEach(function(s,j){ s.classList.toggle('active', j===i); if (s.tagName==='VIDEO' && j!==i) s.pause(); });
+      dots.forEach(function(d,j){ d.classList.toggle('active', j===i); });
+      idx = i;
+    }
+    gal.querySelector('.gal-prev').addEventListener('click', function(){ show((idx-1+slides.length)%slides.length); });
+    gal.querySelector('.gal-next').addEventListener('click', function(){ show((idx+1)%slides.length); });
   });
+
+  // mAP line chart from real training log
+  var data = [0.1805,0.1255,0.1187,0.1886,0.2322,0.2417,0.2631,0.2695,0.2741,0.2902,0.2911,0.3086,0.3124,0.2972,0.3102,0.3246,0.3236,0.3297,0.3373,0.3425,0.3402,0.3512,0.3528,0.3574,0.3532,0.3628,0.3644,0.3684,0.3744,0.3697,0.3847,0.3834,0.388,0.3869,0.386,0.392,0.393,0.3896,0.3939,0.3996,0.398,0.4032,0.403,0.4018,0.401,0.4068,0.4059,0.4056,0.4079,0.4064];
+  var w = 500, h = 110, max = 0.45;
+  var pts = data.map(function(v,i){
+    var x = (i/(data.length-1))*w;
+    var y = h - (v/max)*h;
+    return x.toFixed(1)+','+y.toFixed(1);
+  }).join(' ');
+  var line = document.getElementById('mapLine');
+  if (line) line.setAttribute('points', pts);
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
