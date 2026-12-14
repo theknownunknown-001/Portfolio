@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Madhuram Neeraj Sharma — Engineering Portfolio</title>
-<meta name="description" content="UAV, propulsion, flight-controls and embedded-systems project log — Madhuram Neeraj Sharma, B.Tech Defence & Aerospace Technology.">
+<meta name="description" content="UAV, propulsion, flight-controls, SLAM robotics and embedded-systems project log — Madhuram Neeraj Sharma, B.Tech Defence & Aerospace Technology, SSPU Pune.">
 <style>
   :root{
     --bg:#f6f5f2; --panel:#ffffff; --ink:#181818; --ink-soft:#54504a;
@@ -37,7 +37,7 @@
   .hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;}
   .hero-eyebrow{color:#e2929f; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px;}
   .hero h1{font-size:clamp(30px,5vw,44px); margin:0 0 12px; line-height:1.1;}
-  .hero p{color:#b8b4ad; font-size:15.5px; max-width:460px; margin:0 0 22px;}
+  .hero p{color:#b8b4ad; font-size:15.5px; max-width:490px; margin:0 0 22px;}
   .hero-btns{display:flex; gap:10px; flex-wrap:wrap;}
   .btn{display:inline-block; padding:10px 18px; border-radius:7px; font-size:13.5px; font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer;}
   .btn-primary{background:#e2929f; color:#1a1013;}
@@ -70,8 +70,8 @@
   .case-eyebrow{font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
   .case-date{font-size:12.5px; color:var(--ink-soft);}
   .case h3{font-size:21px; margin:2px 0 10px; line-height:1.3;}
-  .case p.lede{color:var(--ink-soft); font-size:14.5px; max-width:680px; margin:0 0 14px;}
-  .case ul{margin:0 0 14px; padding-left:18px; font-size:13.8px; color:var(--ink-soft); max-width:680px;}
+  .case p.lede{color:var(--ink-soft); font-size:14.5px; max-width:690px; margin:0 0 14px;}
+  .case ul{margin:0 0 14px; padding-left:18px; font-size:13.8px; color:var(--ink-soft); max-width:690px;}
   .case ul li{margin-bottom:5px;}
   .tools-line{font-size:12.5px; color:var(--ink-soft); margin-bottom:18px;}
   .tools-line b{color:var(--ink); font-weight:600;}
@@ -79,7 +79,7 @@
   /* key figure callouts */
   .figures{display:flex; flex-wrap:wrap; gap:26px; margin:18px 0 22px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .figure .num{font-size:26px; font-weight:700; color:var(--ink);}
-  .figure .lbl{font-size:11.5px; color:var(--ink-soft); max-width:140px;}
+  .figure .lbl{font-size:11.5px; color:var(--ink-soft); max-width:165px;}
 
   /* image gallery with prev/next */
   .gallery{position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel); margin-bottom:16px;}
@@ -150,10 +150,12 @@
 
 <header>
   <nav class="wrap">
-    <a class="brand" href="#top">M. Sharma</a>
+    <a class="brand" href="#top">Madhuram Sharma</a>
     <div class="navlinks">
       <a href="#work">Work</a>
+      <a href="#smaller">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#certifications">Certs</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">◐</button>
@@ -164,10 +166,11 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="hero-eyebrow">Defence &amp; Aerospace Technology · B.Tech, 2nd Year</div>
+      <div class="hero-eyebrow">Defence &amp; Aerospace Technology · B.Tech, 2nd Year · SSPU Pune</div>
       <h1>Madhuram Neeraj Sharma</h1>
-      <p>I build and fly things — BLDC motors, flight controllers, RC links, and small robotics
-        rigs. Most of what's below started as a weekend build that turned into a semester-long project.</p>
+      <p>I build and test UAV propulsion hardware, embedded flight controllers, RC links, ground
+        control stations, and SLAM/vision robotics rigs — working from first principles on the bench
+        and in simulation.</p>
       <div class="hero-btns">
         <a class="btn btn-primary" href="#work">View the work</a>
         <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -189,7 +192,7 @@
       <li><a href="#p-droneto"><span class="index-cat">Structures</span><span class="index-title">droneTO — a GPU topology-optimization tool, written from scratch</span><span class="index-arrow">→</span></a></li>
       <li><a href="#p-fc"><span class="index-cat">Embedded &amp; Controls</span><span class="index-title">500Hz flight controller, RC link &amp; ground control station</span><span class="index-arrow">→</span></a></li>
       <li><a href="#p-ghost"><span class="index-cat">RF &amp; Security</span><span class="index-title">GHOST SIGNAL — a Bluetooth decoy that photographs who's probing it</span><span class="index-arrow">→</span></a></li>
-      <li><a href="#p-rover"><span class="index-cat">Robotics</span><span class="index-title">STR-01 Scout-Bot &amp; 2D SLAM mapping</span><span class="index-arrow">→</span></a></li>
+      <li><a href="#p-rover"><span class="index-cat">Robotics</span><span class="index-title">STR-01 Scout-Bot, ArduRover &amp; 2D SLAM mapping</span><span class="index-arrow">→</span></a></li>
       <li><a href="#p-cv"><span class="index-cat">Computer Vision</span><span class="index-title">Fine-tuning YOLOv11n for aerial pedestrian detection</span><span class="index-arrow">→</span></a></li>
     </ul>
   </div>
@@ -203,8 +206,9 @@
     <article class="case" id="p-bldc">
       <div class="case-meta"><span class="case-eyebrow">Propulsion</span><span class="case-date">2026 — ongoing</span></div>
       <h3>Custom 18N20P outrunner BLDC motor &amp; cicada-inspired propeller</h3>
-      <p class="lede">Sizing my own outrunner motor for a 12"–16" heavy-lift prop instead of buying one off
-        the shelf, and shaping a propeller after a cicada wing to see if the profile actually helps.</p>
+      <p class="lede">Sizing a custom 18-slot, 20-pole outrunner motor for 12"–16" heavy-lift props rather
+        than buying off the shelf, alongside a cicada-wing-inspired 10×4.5 propeller modeled for
+        aerodynamic and acoustic study.</p>
       <div class="gallery" data-gallery>
         <div class="slides">
           <img class="active" src="assets/bldc_v1_v4.jpg" alt="Printed motor part revisions V1 through V4 — hubs, stators, bearing carriers">
@@ -215,13 +219,18 @@
         <div class="gal-dots"><span class="active"></span><span></span></div>
         <div class="gallery-cap">Four printed hub/stator/bearing-carrier revisions (V1–V4), and the current CAD pass.</div>
       </div>
+      <div class="figures">
+        <div class="figure"><div class="num">18N20P</div><div class="lbl">slot/pole outrunner geometry, 5208 class (~400 KV)</div></div>
+        <div class="figure"><div class="num">3S–4S</div><div class="lbl">target bus for 12"–16" heavy-lift propellers</div></div>
+        <div class="figure"><div class="num">V1–V4</div><div class="lbl">printed fit &amp; carrier iterations with 6 mm shaft CAD</div></div>
+      </div>
       <ul>
-        <li>Designing an 18-slot/20-pole outrunner BLDC motor (5208-size, ~400KV) in Fusion 360</li>
-        <li>Sizing it for 3S–4S heavy-lift props (12"–16"); shaft and bearing carrier still in CAD</li>
-        <li>Modeling a cicada-wing-style 10×4.5 prop in Python/Fusion 360 before running ANSYS CFD</li>
-        <li>Printed four hub/stator/bearing-carrier revisions (V1–V4) chasing fit and balance</li>
+        <li>Designing an 18-slot/20-pole outrunner BLDC motor (5208-size, ~400 KV) in Fusion 360</li>
+        <li>Iterating stator geometry, rotor bell, bearing carrier, and tolerance-machined 6 mm shaft drawings</li>
+        <li>Modeling a cicada-wing-style 10×4.5 prop in Python/Fusion 360 ahead of ANSYS CFD checks</li>
+        <li>Printed four hub/stator/bearing-carrier revisions (V1–V4) to check clearances, assembly fit, and balance</li>
       </ul>
-      <div class="tools-line"><b>Tools:</b> Fusion 360, Python, ANSYS CFD, FDM printing</div>
+      <div class="tools-line"><b>Tools:</b> Fusion 360, Python, ANSYS CFD, FDM 3D printing</div>
     </article>
 
     <!-- 2. droneTO -->
@@ -229,8 +238,8 @@
       <div class="case-meta"><span class="case-eyebrow">Structures</span><span class="case-date">2026</span></div>
       <h3>droneTO — a GPU topology-optimization tool, written from scratch</h3>
       <p class="lede">Fusion 360 Generative Design gave thin, disconnected results for our hex frame, and
-        Altair Inspire's solver had no licence on our machine — so I wrote a topology-optimization
-        solver of my own, from a load case to a printable STL.</p>
+        Altair Inspire had no licence on our machine — so I wrote a SIMP topology-optimization solver
+        from scratch, taking motor/battery load cases to printable STL meshes.</p>
       <div class="gallery" data-gallery>
         <div class="slides">
           <img class="active" src="assets/droneTO_f450.jpg" alt="droneTO-generated organic F450 quadcopter frame">
@@ -247,7 +256,7 @@
         <div class="figure"><div class="num">3e-15</div><div class="lbl">max difference, matrix-free solver vs. assembled reference</div></div>
       </div>
       <div class="chart-box">
-        <div class="chart-title">Solver iterations to converge on the real F450 frame, by method</div>
+        <div class="chart-title">Solver runtime on the real F450 frame, by method (lower is faster)</div>
         <div class="bars">
           <div class="bar-item"><div class="bar-val">136 s</div><div class="bar-track"><div class="bar" style="height:100%"></div></div><div class="bar-label">Jacobi-CG<br>(v0.1)</div></div>
           <div class="bar-item"><div class="bar-val">24 s</div><div class="bar-track"><div class="bar" style="height:18%"></div></div><div class="bar-label">Multigrid,<br>4 levels (v0.2)</div></div>
@@ -255,24 +264,26 @@
         </div>
       </div>
       <ul>
-        <li>Wrote a SIMP topology-optimization solver in Python: TOML case file → voxel grid → density field → STL</li>
-        <li>Built a matrix-free GPU FEM solver (RTX 3050) — elements processed straight from the voxel grid, never assembled as a matrix</li>
-        <li>Added a multigrid preconditioner (exact coarse levels, direct solve at the coarsest) to cut iteration count</li>
+        <li>Wrote a SIMP topology-optimization pipeline in Python: TOML load case → voxel grid → density field → STL</li>
+        <li>Built a matrix-free GPU FEM solver — elements evaluated directly from the voxel grid without assembling global matrices</li>
+        <li>Added a geometric multigrid preconditioner with a direct coarse-grid solve to cut iteration counts and runtime</li>
         <li>Generated a watertight F450 quad frame (2mm grid, 26 min) and a TF-1 hex frame (3mm grid, 3h37)</li>
-        <li>Checked every building block against an exact reference before trusting a result — matrix-free vs. assembled, GPU float32 vs. CPU float64</li>
+        <li>Verified matrix-free vs. assembled operators and GPU float32 vs. CPU float64 against reference checks</li>
       </ul>
-      <div class="tools-line"><b>Tools:</b> Python, CUDA/GPU FEM, SIMP topology optimization, Bambu Lab P1S</div>
+      <div class="tools-line"><b>Tools:</b> Python, GPU/CUDA FEM, SIMP topology optimization, Bambu Lab P1S</div>
     </article>
 
     <!-- 3. FC + RC link + GCS -->
     <article class="case" id="p-fc">
       <div class="case-meta"><span class="case-eyebrow">Embedded &amp; Controls</span><span class="case-date">2026 — present</span></div>
       <h3>500Hz flight controller, RC link &amp; ground control station</h3>
-      <p class="lede">The flight controller is done and flying in simulation; the radio link, its desktop
-        configurator, and a ground station to go with it are all still on the bench.</p>
+      <p class="lede">Building a modular avionics, control, and radio stack: a 500 Hz ESP32 flight
+        controller with 9-axis sensor fusion, a XIAO ESP32-S3 ground control station over ESP-NOW,
+        and a two-way RC link paired with a C++/SDL2 desktop configurator.</p>
       <div class="figures">
         <div class="figure"><div class="num">500 Hz</div><div class="lbl">PID control loop rate</div></div>
         <div class="figure"><div class="num">9-axis</div><div class="lbl">sensor fusion — IMU, baro, ToF, GPS</div></div>
+        <div class="figure"><div class="num">2-way</div><div class="lbl">STM32F411 + ESP32-S3 + nRF24L01+ RC link</div></div>
       </div>
       <div class="diagram">
         <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg">
@@ -317,24 +328,24 @@
         <div class="gallery-cap">Flight-controller breadboard, and two RC-link perfboard builds on the bench.</div>
       </div>
       <ul>
-        <li>Co-built a 500Hz PID flight controller, fusing MPU9250 IMU, BMP280 baro, VL53L0X ToF, NEO-M8N/M10 GPS</li>
-        <li>Compared Cascaded PID vs. qLPV-MPC control in MATLAB/Simulink</li>
-        <li>Still wiring a two-way RC transmitter/receiver link (STM32F411, ESP32-S3, nRF24L01+, SH1106 OLED)</li>
-        <li>Still writing MicroCompanion, a C++/SDL2 desktop app to set up the RC link</li>
-        <li>Still building a ground control station (XIAO ESP32-S3, SH1106 OLED, ESP-NOW telemetry)</li>
+        <li>Co-built a 500 Hz PID flight controller fusing MPU9250 IMU, BMP280 baro, VL53L0X ToF, and NEO-M8N/M10 GPS</li>
+        <li>Compared cascaded PID vs. qLPV-MPC quadrotor control loops in MATLAB/Simulink</li>
+        <li>Developing a bidirectional RC link (STM32F411, ESP32-S3, nRF24L01+, SH1106 OLED) with local channel/mixer logic</li>
+        <li>Building <strong>MicroCompanion_Ecosystem</strong>, a C++/SDL2 desktop configurator (CMake + Ninja) for RC setup and telemetry</li>
+        <li>Built a custom Ground Control Station (XIAO ESP32-S3, SH1106 OLED, ESP-NOW telemetry) for field status monitoring</li>
       </ul>
-      <div class="tools-line"><b>Tools:</b> STM32F411, ESP32-S3, nRF24L01+, C++/SDL2, MATLAB/Simulink, ESP-NOW</div>
+      <div class="tools-line"><b>Tools:</b> STM32F411, ESP32-S3, XIAO ESP32-S3, nRF24L01+, ESP-NOW, C++/SDL2, CMake, MATLAB/Simulink</div>
     </article>
 
     <!-- 4. GHOST SIGNAL -->
     <article class="case" id="p-ghost">
       <div class="case-meta"><span class="case-eyebrow">RF &amp; Security</span><span class="case-date">2026</span></div>
       <h3>GHOST SIGNAL — a Bluetooth decoy that photographs who's probing it</h3>
-      <p class="lede">A fake military-looking BLE service to draw a scan, an antenna sweep to find the
-        direction it came from, and a camera that turns to confirm it.</p>
+      <p class="lede">A decoy BLE service to attract active scanners, a directional RSSI sweep to find the
+        bearing of incoming probes, and an ESP32-CAM snapshot to log optical confirmation.</p>
       <div class="figures">
-        <div class="figure"><div class="num">15–20 dB</div><div class="lbl">RSSI climb as the antenna sweep passes the attacker</div></div>
-        <div class="figure"><div class="num">~5 s</div><div class="lbl">from connection to photograph</div></div>
+        <div class="figure"><div class="num">15–20 dB</div><div class="lbl">RSSI climb as the antenna sweep passes the source</div></div>
+        <div class="figure"><div class="num">~5 s</div><div class="lbl">from connection/probe event to camera capture</div></div>
       </div>
       <div class="gallery" data-gallery>
         <div class="slides">
@@ -342,22 +353,23 @@
             <source src="assets/ghost_signal_demo.mp4" type="video/mp4">
           </video>
         </div>
-        <div class="gallery-cap">Decoy node: ESP32-WROOM-32U, buck converter, 2×18650 pack, and the ESP32-CAM, wired on the bench.</div>
+        <div class="gallery-cap">Decoy node: ESP32-WROOM-32U, buck converter, 2×18650 pack, and ESP32-CAM wired on the bench (video demo).</div>
       </div>
       <ul>
-        <li>Built an ESP32/ESP32-CAM rig to pick up probing 2.4GHz/BLE signals</li>
-        <li>Wrote code to sweep RSSI by direction (argmax) and auto-snap a photo to confirm</li>
-        <li>Decoy node advertises as a fake "TAC_NODE_04_ADMIN" BLE service to draw a scan</li>
+        <li>Built an ESP32/ESP32-CAM counter-reconnaissance node to detect probing 2.4 GHz and BLE activity</li>
+        <li>Implemented directional RSSI sweeping (argmax RSSI estimation) paired with automated optical capture</li>
+        <li>Advertises a decoy BLE profile ("TAC_NODE_04_ADMIN") powered from a regulated 2×18650 battery pack</li>
       </ul>
-      <div class="tools-line"><b>Tools:</b> ESP32-WROOM-32U, ESP32-CAM, BLE/2.4GHz RF</div>
+      <div class="tools-line"><b>Tools:</b> ESP32-WROOM-32U, ESP32-CAM, BLE/2.4 GHz RF, Buck power regulation</div>
     </article>
 
     <!-- 5. STR-01 / SLAM -->
     <article class="case" id="p-rover">
       <div class="case-meta"><span class="case-eyebrow">Robotics</span><span class="case-date">2026</span></div>
-      <h3>STR-01 Scout-Bot &amp; 2D SLAM mapping</h3>
-      <p class="lede">A phone-controlled scout robot, a Pixhawk ArduRover ground rig, and a 2D SLAM map
-        running live on an Intel UP2 with a spinning LiDAR.</p>
+      <h3>STR-01 Scout-Bot, ArduRover &amp; 2D SLAM mapping</h3>
+      <p class="lede">A 4×4 reconnaissance micro-rover with live web video and obstacle braking, a Pixhawk
+        ArduRover ground testbed, and a real-time 2D SLAM pipeline running ROS 2 Humble with a
+        Slamtec RPLIDAR C1.</p>
       <div class="gallery" data-gallery>
         <div class="slides">
           <img class="active" src="assets/scoutbot_app.jpg" alt="STR-01 Scout-Bot controlled from a phone app, final working prototype">
@@ -366,28 +378,34 @@
         <button class="gal-btn gal-prev">‹</button>
         <button class="gal-btn gal-next">›</button>
         <div class="gal-dots"><span class="active"></span><span></span></div>
-        <div class="gallery-cap">Final working prototype under phone control, and the drive/sensor schematic.</div>
+        <div class="gallery-cap">Working STR-01 Scout-Bot prototype under phone control, and the drive/sensor wiring schematic.</div>
+      </div>
+      <div class="figures">
+        <div class="figure"><div class="num">ROS 2</div><div class="lbl">Humble + RViz + SLAM Toolbox on Intel UP2</div></div>
+        <div class="figure"><div class="num">4×4</div><div class="lbl">STR-01 Scout-Bot with HC-SR04 braking &amp; live video</div></div>
       </div>
       <ul>
-        <li>Set up 2D SLAM mapping (ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1) on an Intel UP2</li>
-        <li>Built STR-01 Scout-Bot: dual ESP32/ESP32-CAM, HC-SR04 braking, TB6612FNG/L298N drivers, live video</li>
-        <li>Field-tested a Pixhawk 2.4.8 ArduRover rig and UAV power wiring</li>
+        <li>Deployed real-time 2D SLAM mapping (ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1) on an Intel UP Squared (UP2)</li>
+        <li>Built STR-01 Scout-Bot: dual ESP32/ESP32-CAM, HC-SR04 obstacle braking, TB6612FNG/L298N drivers, IMU/thermal sensors, and web interface</li>
+        <li>Integrated and field-tested a Pixhawk 2.4.8 ArduRover ground platform and UAV power distribution wiring</li>
       </ul>
-      <div class="tools-line"><b>Tools:</b> ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1, Pixhawk/ArduRover</div>
+      <div class="tools-line"><b>Tools:</b> ROS 2 Humble, RViz, SLAM Toolbox, RPLIDAR C1, Intel UP2, Pixhawk/ArduRover, ESP32</div>
     </article>
 
     <!-- 6. YOLO -->
     <article class="case" id="p-cv">
       <div class="case-meta"><span class="case-eyebrow">Computer Vision</span><span class="case-date">2026</span></div>
       <h3>Fine-tuning YOLOv11n for aerial pedestrian detection</h3>
-      <p class="lede">A self-directed deep-learning exercise: build a single-class dataset from VisDrone
-        footage and see how far a small model gets on a laptop GPU.</p>
+      <p class="lede">A self-directed deep-learning exercise: remap VisDrone aerial footage into a
+        focused single-class pedestrian dataset and evaluate how a lightweight YOLOv11n detector
+        behaves on small targets from above.</p>
       <div class="figures">
         <div class="figure"><div class="num">0.41</div><div class="lbl">mAP@50 after 50 epochs</div></div>
         <div class="figure"><div class="num">640²</div><div class="lbl">input resolution, YOLOv11n</div></div>
+        <div class="figure"><div class="num">50</div><div class="lbl">training epochs on laptop GPU</div></div>
       </div>
       <div class="chart-box">
-        <div class="chart-title">mAP@50 over 50 training epochs (RTX 3050)</div>
+        <div class="chart-title">mAP@50 over 50 training epochs</div>
         <svg class="linechart" viewBox="0 0 500 110" preserveAspectRatio="none" id="mapChart">
           <line class="ax" x1="0" y1="109" x2="500" y2="109"/>
           <polyline class="ln" id="mapLine" points=""/>
@@ -396,15 +414,19 @@
       <div class="gallery" data-gallery>
         <div class="slides">
           <img class="active" src="assets/yolo_preds.jpg" alt="YOLOv11n validation batch: pedestrian detections on aerial VisDrone imagery">
+          <img src="assets/yolo_results.jpg" alt="YOLOv11n training curves: box/cls/dfl loss and precision, recall, mAP across 50 epochs">
         </div>
-        <div class="gallery-cap">Validation batch: detected pedestrians ("Pdr") with confidence scores, aerial VisDrone footage.</div>
+        <button class="gal-btn gal-prev">‹</button>
+        <button class="gal-btn gal-next">›</button>
+        <div class="gal-dots"><span class="active"></span><span></span></div>
+        <div class="gallery-cap">Validation batch predictions ("Pdr") on VisDrone aerial frames, plus 50-epoch training/validation metrics.</div>
       </div>
       <ul>
-        <li>Built a custom VisDrone-derived dataset in Roboflow for single-class pedestrian detection</li>
-        <li>Fine-tuned YOLOv11n at 640×640 for 50 epochs, reaching 0.41 mAP@50</li>
-        <li>Trained on an RTX 3050; precision and recall were still climbing at epoch 50</li>
+        <li>Prepared a custom VisDrone-derived dataset in Roboflow for single-class aerial pedestrian detection</li>
+        <li>Fine-tuned YOLOv11n from pretrained weights at 640×640 over 50 epochs, reaching 0.41 mAP@50</li>
+        <li>Reviewed precision/recall, confusion matrices, and loss curves to diagnose small-object localization trade-offs</li>
       </ul>
-      <div class="tools-line"><b>Tools:</b> YOLOv11n, Roboflow, VisDrone, RTX 3050</div>
+      <div class="tools-line"><b>Tools:</b> YOLOv11n, Roboflow, VisDrone, Python</div>
     </article>
 
   </div>
@@ -412,21 +434,21 @@
 
 <section id="smaller">
   <div class="wrap">
-    <h2 class="kicker">Smaller Projects &amp; Experience</h2>
+    <h2 class="kicker">Experience &amp; Earlier Builds</h2>
     <div class="mini-list">
-      <div class="mini-item">
-        <div class="mini-body">
-          <h4>Line-Follower Robot &amp; Ultrasonic Radar</h4>
-          <div class="mini-date">2026</div>
-          <p>Built and tuned a closed-loop line-following robot, and a separate Arduino/HC-SR04/SG90 radar that sweeps and plots distance live.</p>
-        </div>
-      </div>
       <div class="mini-item">
         <div class="mini-thumb"><img src="assets/dsa_hexacopter.jpg" alt="AL6061 hexacopter UAV built during the DSAECPL internship"></div>
         <div class="mini-body">
           <h4>Engineering &amp; R&amp;D Intern — DSA Electro Controls Pvt. Ltd. (DSAECPL)</h4>
           <div class="mini-date">Jun – Jul 2026</div>
-          <p>Built AL6061 hexacopter UAVs (wiring, sheet-metal, flight tests), ran FTA/FMEA checks, wired control panels and tracked QMS paperwork.</p>
+          <p>Assembled AL6061 hexacopter UAV airframes, electrical harnesses, and sheet-metal parts for R&amp;D testing; ran FTA/FMEA reliability audits; supported control panel wiring, CNC/laser workflows, and QMS compliance.</p>
+        </div>
+      </div>
+      <div class="mini-item">
+        <div class="mini-body">
+          <h4>Line-Follower Robot &amp; Ultrasonic Radar</h4>
+          <div class="mini-date">2026</div>
+          <p>Built and tuned a closed-loop PID line-following robot, and co-built an Arduino/HC-SR04/SG90 sweep radar with real-time distance plotting.</p>
         </div>
       </div>
     </div>
@@ -444,11 +466,11 @@
           <span class="tag">AutoCAD</span><span class="tag">ANSYS (Fluent, Discovery)</span>
           <span class="tag">Altair Inspire</span><span class="tag">MATLAB &amp; Simulink</span>
           <span class="tag">KiCad 10.0</span><span class="tag">EasyEDA</span>
-          <span class="tag">NI Multisim</span><span class="tag">Bambu Studio</span>
+          <span class="tag">NI Multisim</span><span class="tag">Bambu Studio (PETG, PC-CF)</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4>Programming</h4>
+        <h4>Programming, Autonomy &amp; CV</h4>
         <div class="tags">
           <span class="tag">C/C++ (Embedded, SDL2)</span><span class="tag">Python</span>
           <span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Matplotlib</span>
@@ -463,9 +485,9 @@
         <div class="tags">
           <span class="tag">PID &amp; qLPV-MPC</span><span class="tag">9-axis sensor fusion</span>
           <span class="tag">Pixhawk (ArduPilot/ArduCopter/ArduRover)</span><span class="tag">Betaflight</span>
-          <span class="tag">ESP32 / ESP32-S3 / ESP32-CAM</span><span class="tag">STM32F411</span>
+          <span class="tag">ESP32 / ESP32-S3 / XIAO ESP32-S3</span><span class="tag">ESP32-CAM</span><span class="tag">STM32F411</span>
           <span class="tag">Arduino</span><span class="tag">Intel UP2</span><span class="tag">RPLIDAR C1</span>
-          <span class="tag">nRF24L01+</span><span class="tag">2.4GHz BLE/RF</span>
+          <span class="tag">nRF24L01+</span><span class="tag">ESP-NOW</span><span class="tag">2.4GHz BLE/RF</span>
         </div>
       </div>
     </div>
